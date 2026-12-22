@@ -1,0 +1,321 @@
+{
+  "version": "motionspec-0.3-assets-20261105",
+  "sources": [
+    {
+      "id": "M01",
+      "name": "点头",
+      "file": "assets/sources/点头.motion3.json",
+      "sha256": "c4e7720d27cb9f29191284ec6922c4e93fc751cb6c8ca258d41f07da82d948ac",
+      "duration_s": 2.6,
+      "provided_channels": [
+        "ParamAngleY",
+        "ParamAngleZ2"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/点头.motion3.json",
+      "continuous_repeat": {
+        "start_s": 0.3,
+        "end_s": 1.95,
+        "seam_window_s": 0.06,
+        "id": "continuous-profiles-20261103-v2-M01",
+        "source_sha256": "c4e7720d27cb9f29191284ec6922c4e93fc751cb6c8ca258d41f07da82d948ac",
+        "reviewed_at": "2026-11-03",
+        "body_description": "俯仰点头主体，一组含原标注的3次点头峰；主体升降保持0.33。",
+        "basis": "三峰点头主体和升降工作高度不变；复查发现旧0.12秒单侧窗口会使新连接穿越俯仰映射零点并产生舵机速度跳变，改用两侧各0.06源秒，保持负俯仰分支。进入、退出及总时长不变。"
+      }
+    },
+    {
+      "id": "M02",
+      "name": "左右平转头部动作_10月12日_版本1",
+      "file": "assets/sources/左右平转头部动作_10月12日_版本1.motion3.json",
+      "sha256": "4b21cb9b3dda9eb40fa3e607e29a00ebd4b7829d91e5ccd12702d46f0af5ce2f",
+      "duration_s": 3.633,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2",
+        "ParamBodyAngleZ",
+        "Param4",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "ParamEyeBallX",
+        "ParamEyeBallY",
+        "ParamEyeBallX3",
+        "Param6",
+        "Param40",
+        "Param53"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/左右平转头部动作_10月12日_版本1.motion3.json",
+      "continuous_repeat": {
+        "start_s": 0.15,
+        "end_s": 3.1,
+        "seam_window_s": 0.2,
+        "id": "continuous-profiles-20261103-v2-M02",
+        "source_sha256": "4b21cb9b3dda9eb40fa3e607e29a00ebd4b7829d91e5ccd12702d46f0af5ce2f",
+        "reviewed_at": "2026-11-03",
+        "body_description": "包含正负转头主峰和原有头手配合的整段扫动；自然经过中间角度不等于插入待机。",
+        "basis": "左右转头的正负主峰可完整保留，接缝沿连续转向穿过中间角度；两路小臂及附带俯仰、歪头共用剪接时间。"
+      }
+    },
+    {
+      "id": "M03",
+      "name": "歪头俯仰组合_头部动作4",
+      "file": "assets/sources/歪头俯仰组合_头部动作4.motion3.json",
+      "sha256": "779eea99c7a1e326468d577c65b080a79d6145e8324fa5b7905037769c68807d",
+      "duration_s": 2.133,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2",
+        "ParamBodyAngleZ",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "ParamEyeBallX",
+        "ParamEyeBallX3",
+        "Param6",
+        "Param12",
+        "Param",
+        "Param2",
+        "Param3",
+        "ParamEyeBallX2",
+        "ParamEyeBallY2"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/歪头俯仰组合_头部动作4.motion3.json",
+      "continuous_repeat": null
+    },
+    {
+      "id": "M04",
+      "name": "头部上下升降",
+      "file": "assets/sources/头部上下升降.motion3.json",
+      "sha256": "17cbac53f80d93483af949c07702e8789231c61b59784f02e5fa35b41505c0ab",
+      "duration_s": 2.967,
+      "provided_channels": [
+        "ParamAngleZ2"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/头部上下升降.motion3.json",
+      "continuous_repeat": {
+        "start_s": 0.5,
+        "end_s": 2.4,
+        "seam_window_s": 0.15,
+        "id": "continuous-profiles-20261103-v2-M04",
+        "source_sha256": "17cbac53f80d93483af949c07702e8789231c61b59784f02e5fa35b41505c0ab",
+        "reviewed_at": "2026-11-03",
+        "body_description": "从上行中程到下一次上行中程的一组升降周期；开场和收尾另含部分运动，组数不等于精确升降次数。",
+        "basis": "原曲线包含上升、下降、再上升，可在两次上行的相近相位之间选取周期，保留0与1的原极值。低位是升降运动自身的一部分，不额外插入静止或回待机。"
+      }
+    },
+    {
+      "id": "M05",
+      "name": "敬礼",
+      "file": "assets/sources/敬礼.motion3.json",
+      "sha256": "48e1ad26b1683674a42c991efec9ad409fcdcd199cbdac6d863122984c5f4e21",
+      "duration_s": 5.1,
+      "provided_channels": [
+        "Param23",
+        "Param26"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/敬礼.motion3.json",
+      "continuous_repeat": null
+    },
+    {
+      "id": "M06",
+      "name": "求抱抱",
+      "file": "assets/sources/求抱抱.motion3.json",
+      "sha256": "1ee38a3231535ee2a1e64e12b025740309f04fcd71ba34a92fd0d504a271ce8c",
+      "duration_s": 6.067,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamEyeBallX",
+        "ParamEyeBallY",
+        "ParamBodyAngleZ",
+        "Param4",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "ParamEyeBallX3",
+        "Param40",
+        "Param53"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/求抱抱.motion3.json",
+      "continuous_repeat": {
+        "start_s": 0.65,
+        "end_s": 4.75,
+        "seam_window_s": 0.2,
+        "id": "continuous-profiles-20261103-v2-M06",
+        "source_sha256": "1ee38a3231535ee2a1e64e12b025740309f04fcd71ba34a92fd0d504a271ce8c",
+        "reviewed_at": "2026-11-03",
+        "body_description": "保留原有双臂起伏与求抱抱节奏的主体；一组是标注区间，不等于一次拥抱。",
+        "basis": "双臂已有两轮相近起伏；保留主要伸展与回弹，四路手臂使用共同边界，开场准备和末尾收势不在中间重新播放。"
+      }
+    },
+    {
+      "id": "M07",
+      "name": "场景105_开心的摇头晃脑",
+      "file": "assets/sources/场景105_开心的摇头晃脑.motion3.json",
+      "sha256": "14e583311cd2727a14f6793118cfd60bd72ee2956b4b5717ae2debab63e7dca5",
+      "duration_s": 2.967,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleZ",
+        "ParamAngleZ2",
+        "ParamBodyAngleZ",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "Param12"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/场景105_开心的摇头晃脑.motion3.json",
+      "continuous_repeat": {
+        "start_s": 0.8,
+        "end_s": 2.45,
+        "seam_window_s": 0.2,
+        "id": "continuous-profiles-20261103-v2-M07",
+        "source_sha256": "14e583311cd2727a14f6793118cfd60bd72ee2956b4b5717ae2debab63e7dca5",
+        "reviewed_at": "2026-11-03",
+        "body_description": "开心摇头晃脑的主要双向摆动与手臂配合；保留主要峰谷，组数按整个标注主体计算。",
+        "basis": "0.80至2.45秒包含主要左右转头、歪头与手臂摆动；0至0.80秒的准备和2.45秒后的收势仅保留一次。接缝用两侧各0.20源秒进行全通道重建，避免窄窗口导致尖锐动态峰值。"
+      }
+    },
+    {
+      "id": "M08",
+      "name": "友好问候",
+      "file": "assets/sources/友好问候.motion3.json",
+      "sha256": "d22a4a1e4e72750d5aab4d1395b5ba7b7702ea08ac1394f644047fef3695ffa4",
+      "duration_s": 4,
+      "provided_channels": [
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2"
+      ],
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/友好问候.motion3.json",
+      "continuous_repeat": {
+        "start_s": 0.62,
+        "end_s": 2.608696,
+        "seam_window_s": 0.24,
+        "id": "continuous-profiles-20261103-v2-M08",
+        "source_sha256": "d22a4a1e4e72750d5aab4d1395b5ba7b7702ea08ac1394f644047fef3695ffa4",
+        "reviewed_at": "2026-11-03",
+        "body_description": "右臂保持抬起，小臂挥摆并配合头部回应；一组不是精确挥手次数。",
+        "basis": "右上臂在工作位置、升降在0.3时已有小臂挥摆与头部回应，可循环该配合段；连接期间不重新放下右臂或降低头部。"
+      }
+    },
+    {
+      "id": "W_LEFT",
+      "file": "assets/sources/W_LEFT_叉腰挥摆01_右手靠腰左手挥摆.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\outputs\\叉腰挥摆动作_20261029\\动作文件\\叉腰挥摆01_右手靠腰左手挥摆.motion3.json",
+      "sha256": "45bb562f07854fa69bd792c74d96fb9f8a9ba8e86e021fe0d2a81be9dc78bcb8",
+      "duration_s": 6.6,
+      "selected_channels": [
+        "Param46",
+        "Param50"
+      ],
+      "name": "左臂挥摆片段",
+      "discarded_source_parts": "原素材的另一臂和全部头部曲线已从此快照删除；需要叉腰保持时用已登记姿态单独编排",
+      "provided_channels": [
+        "Param46",
+        "Param50"
+      ],
+      "approved_part": "left_arm",
+      "continuous_repeat": null,
+      "note": "仅含已审核活动臂两通道；起止为统一待机、速度加速度归零；0.396～6.204秒原挥摆曲线保留，时长6.6秒；默认调幅绕统一待机位。",
+      "amplitude_reference_default": "configured_standby",
+      "endpoint_profile": {
+        "id": "wave-standby-c2-20261109-v1",
+        "initial_pose_id": "P_STANDBY",
+        "final_pose_id": "P_STANDBY",
+        "rest_velocity": 0,
+        "rest_acceleration": 0,
+        "preserved_source_interval_s": [
+          0.396,
+          6.204
+        ],
+        "entry_window_s": [
+          0,
+          0.396
+        ],
+        "exit_window_s": [
+          6.204,
+          6.6
+        ],
+        "duration_preserved": true,
+        "source_sha256_before": "9776bc63cb0bd3ade583d2c85eb4ec199b5b721ed107c0380da36e2eb58d4e7e",
+        "hardware_validated": false
+      }
+    },
+    {
+      "id": "W_RIGHT",
+      "file": "assets/sources/W_RIGHT_叉腰挥摆02_左手靠腰右手挥摆.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\outputs\\叉腰挥摆动作_20261029\\动作文件\\叉腰挥摆02_左手靠腰右手挥摆.motion3.json",
+      "sha256": "ab013cd323f30f66754546335a092e060f56d0fc2e0a0b11ceeaa99ef67c28e6",
+      "duration_s": 6.6,
+      "selected_channels": [
+        "Param23",
+        "Param26"
+      ],
+      "name": "右臂挥摆片段",
+      "discarded_source_parts": "原素材的另一臂和全部头部曲线已从此快照删除；需要叉腰保持时用已登记姿态单独编排",
+      "provided_channels": [
+        "Param23",
+        "Param26"
+      ],
+      "approved_part": "right_arm",
+      "continuous_repeat": null,
+      "note": "仅含已审核活动臂两通道；起止为统一待机、速度加速度归零；0.396～6.204秒原挥摆曲线保留，时长6.6秒；默认调幅绕统一待机位。",
+      "amplitude_reference_default": "configured_standby",
+      "endpoint_profile": {
+        "id": "wave-standby-c2-20261109-v1",
+        "initial_pose_id": "P_STANDBY",
+        "final_pose_id": "P_STANDBY",
+        "rest_velocity": 0,
+        "rest_acceleration": 0,
+        "preserved_source_interval_s": [
+          0.396,
+          6.204
+        ],
+        "entry_window_s": [
+          0,
+          0.396
+        ],
+        "exit_window_s": [
+          6.204,
+          6.6
+        ],
+        "duration_preserved": true,
+        "source_sha256_before": "b20acfe9f3d95eb169b5a6ffca3822f689ae117aa26637194a26468bc1024f43",
+        "hardware_validated": false
+      }
+    }
+  ],
+  "pose_reference": {
+    "id": "AKIMBO_REFERENCE",
+    "file": "assets/sources/AKIMBO_REFERENCE_兴奋10_先叉腰后摇头_结束保持叉腰.motion3.json",
+    "original_path": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\outputs\\兴奋10先叉腰后摇头_结束保持叉腰_20261029\\优化动作\\兴奋10_先叉腰后摇头_结束保持叉腰.motion3.json",
+    "sha256": "1f816d657dd1ad48f1e73bccbceb5156f21af0b3cfc29dca7d716f773ea750c3",
+    "duration_s": 9.653,
+    "selected_channels": [
+      "Param23",
+      "Param26",
+      "Param46",
+      "Param50"
+    ],
+    "name": "用户要求保留的原叉腰姿态依据",
+    "role": "姿态提取依据，不作为整段播放素材"
+  }
+}

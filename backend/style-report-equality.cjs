@@ -1,0 +1,8 @@
+'use strict';
+// Diagnostic IEEE-754 comparison only. Both computations must independently pass.
+// Never applies to parameter targets, serialized curves, input state, limits, time,
+// task semantics, counts, policy, sources or verdicts.
+const policy=Object.freeze({version:'style-fk-diagnostic-equality-1',absolute_machine_epsilon_factor:8,ratio_error_bound:'8*EPSILON/minimum_reported_excursion; diagnostic only'});
+function allowed(path){return /^(?:design\.stage_maps\.\d+\.(?:body_targets\.\d+\.solve|solve_attempts\.\d+\.results\.\d+)\.best\.(?:hand\.[012]|measurement\.(?:gap_m|u_m|v_m|design_center_error_m)|score|objective)|audit\.paths\.\d+\.points\.(?:left_hand|right_hand)\.[012]|audit\.task_rows\.\d+\.observed\.\d+\.travel_m|comparison\.body\.\d+\.actual_travel_(?:before_m|after_m|ratio))$/.test(path);}
+function equal(a,b,path,context){if(!context)context={a,b};if(a===b)return true;if(typeof a==='number'&&typeof b==='number'){if(!allowed(path)||!Number.isFinite(a)||!Number.isFinite(b))return false;let scale=Math.max(1,Math.abs(a),Math.abs(b));if(path.endsWith('actual_travel_ratio')){const i=Number(path.split('.')[2]),minimum=Math.min(Math.abs(context.a.body[i].actual_travel_before_m),Math.abs(context.b.body[i].actual_travel_before_m));if(minimum<=1e-7)return false;scale=Math.max(scale,1/minimum);}return Math.abs(a-b)<=8*Number.EPSILON*scale;}if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k],path+'.'+k,context));}
+module.exports={equal,policy};

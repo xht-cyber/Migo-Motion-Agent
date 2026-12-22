@@ -1,0 +1,4 @@
+'use strict';
+// Contract-6: bind positive blink targets separately from the opposite eye's open hold.
+function assertTarget(text,eyes){const clauses=text.split(/[，,；;。]/),positive=new Set(),open=new Set();for(const q of clauses){for(const [word,side]of [['左眼','left'],['右眼','right']]){if(!q.includes(word))continue;if(new RegExp(word+'(?:保持)?睁开|'+word+'(?:不|不要)眨|(?:禁止|不要)'+word+'眨').test(q)){open.add(side);continue;}if(/眨|次|遍/.test(q))positive.add(side);}}if(/双眼|两只眼|两眼/.test(text)&&!/只.*(?:左眼|右眼)/.test(text)){positive.add('left');positive.add('right');}const actual=new Set(eyes==='both'?['left','right']:[eyes]);if([...open].some(x=>actual.has(x))||positive.size&&([...positive].some(x=>!actual.has(x))||actual.size!==positive.size))throw Object.assign(Error('实际眨眼目标与明确单眼/对侧睁开要求不一致'),{code:'ORCH_MODEL_EYE_SIDE',details:{positive_targets:[...positive],must_remain_open:[...open],actual:eyes,source:text}});}
+module.exports={assertTarget};

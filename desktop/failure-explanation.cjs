@@ -1,0 +1,15 @@
+'use strict';
+function explain(record){
+ const parsed=record?.parsed||record?.answer?.proposal_parse,failure=record?.answer?.proposal_error||parsed?.validation_error||record?.result?.status==='REJECTED'&&record.result||record?.error&&{code:record.error_code,message:record.error};if(!failure)return null;
+ const code=failure.code||'VALIDATION_FAILED',message=failure.message||parsed?.message||'校验未通过';let body;
+ if(['CANCELLED','JOB_TIMEOUT','JOB_INTERRUPTED','JOB_SAVE_FAILED','MODEL_BUDGET','BUDGET_STATE_INVALID'].includes(code)){const meanings={CANCELLED:'用户取消了本次任务；未完成的产物不会交付，可重新提交或再次生成。',JOB_TIMEOUT:'任务达到了总时限，程序停止了后续处理。',JOB_INTERRUPTED:'上次程序或后台任务异常退出；已保留原需求，未完成产物不会交付。',JOB_SAVE_FAILED:'本机写盘失败，程序没有确认本次交付完成。请检查磁盘空间或目录权限后重试。',MODEL_BUDGET:'本任务模型调用、用量或估算费用达到预算，程序已停止追加调用；可以查看任务用量后调整预算或简化需求。',BUDGET_STATE_INVALID:'任务用量记录损坏，无法确认剩余预算；程序停止了新的模型调用。'};body=meanings[code]+'\n记录提示：'+message;}else if(code==='MODEL_EVIDENCE'){
+  const field=message.match(/stages\.\d+(?:\.[\w.]+)?/)?.[0],stage=field?.match(/^stages\.(\d+)/),track=field?.match(/tracks\.(\d+)/);
+  body='这次没有生成动作，原因是模型整理出的“参数与原话对应关系”未通过校验。'+(stage?'涉及第'+(Number(stage[1])+1)+'阶段'+(track?'的第'+(Number(track[1])+1)+'个部位轨道':'')+'。':'')+'\n\n'+(/\.text\b/.test(field||'')?'text是阶段或轨道的原话定位字段，不是需要执行的动作参数。模型把它放进了参数依据表，所以旧版拒绝了这份解析。这不是要求你提供这个代码字段，也不能据此认定动作曲线超限。':/缺少轨道动作依据/.test(message)?'模型没有给该轨道的动作类型提交充分的原话依据。这不是让用户补写action.kind或改用英文ID。':'记录提示：'+message+'。'+(failure.details?.field?'涉及字段：'+failure.details.field+'；模型引用：'+failure.details.quote+'。':'')+'仅能确认模型引用或字段依据失败，记录没有说明你必须改变名称或格式。')+'\n\n中文动作名、登记别名和编号均支持；中文名、引号、空格和阶段括号本身不是禁止格式。可说“帮我改一下指令”，程序应定位上文并核对方案；核对通过才提供可带入创作模式的指令。此错误不能用来判断动作曲线或真机表现。';
+ }else if(code==='MODEL_COVERAGE'){body='方案没有完整保留你的原始动作或并行时间要求。程序核对发现：'+(failure.details?.problems||[]).map(p=>({missing_motion:'漏掉动作',wrong_side:'左右手选择不符',parallel_relation:'并行动作被拆开或重新启动',start_offset:'启动延迟不符',motion_does_not_cover_parallel_interval:'运动时长未覆盖并行区间'}[p.kind]||'动作与原需求不符')+(p.motion?'（'+({M01:'点头',M02:'转头',M03:'歪头',M04:'升降',wave:'挥手'}[p.motion]||p.motion)+'）':'')).join('；')+'。这是需求整理或方案遗漏，不是你必须改写为内部字段，也不是机器人不支持不同部位并行。原始需求仍保留，补充左右手等选择时应合并，不能丢掉点头或延迟。未提供已通过的完整动作。';}
+ else if(code==='UNSUPPORTED_STAGE_OVERLAP')body='这次没有进入动作生成，因为需求要求两个阶段在时间上重叠。当前工具的阶段按顺序执行，只支持同一阶段内不同部位并行。\n\n例如“第二阶段在第一阶段结束前0.3秒开始”不能直接表达。可以把需要同时执行的部位放到同一个阶段，或改为第一阶段完成后再开始第二阶段；需要你明确选择，程序不能悄悄改掉要求。';
+ else if(code==='INPUT_RANGE_LIMIT'){const d=failure.details;body='本次调幅后的动作输入超过当前配置范围，尚未生成新动作。'+(d?'\n\n实际检查：'+d.stage_id+' / '+d.track_id+' / '+d.id+'，调幅后['+d.min+', '+d.max+']，允许['+d.limit?.join(', ')+']。':'\n\n记录没有给出具体通道和数值，不能猜测。')+'\n\n这是配置输入范围，不能泛称为舵机±90°或真机行程限制，也不能推断其他未报告的部位都越限。可以说“帮我修正指令，让它能通过”，程序会根据素材真实范围提出最小部位降幅、展示差异，再做完整曲线试算。修改后的建议需由你带入创作模式确认生成。';}
+ else if(/^MODEL_/.test(code))body='本次在语言解析或方案校验阶段被拦截，没有生成新动作。\n\n具体提示：'+message+'\n\n这与真机速度、加速度检查失败是不同阶段。若提示原话引用、字段或阶段顺序问题，可重试原始需求；若提示参数不符，需要保留原参数并重新整理，不能降低检查标准来通过。';
+ else body='本次未通过检查，没有成功输出新动作。\n\n记录中的具体原因：'+message+'\n\n请按这项实际提示处理；不能仅凭“未通过本地校验”就推断是速度或加速度超限。之前成功生成的动作保留。';
+ return{topic:'制作失败原因',provider:'本地检查记录',text:body+'\n\n记录代码：'+code+'。这不是正在等待你补充参数的状态。',followups:[]};
+}
+module.exports={explain};

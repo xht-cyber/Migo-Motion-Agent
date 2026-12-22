@@ -1,0 +1,108 @@
+{
+  "files": [
+    {
+      "file": "engine/continuity.js",
+      "sha256": "8c1a1bc971b494fad3e73222e9676b3dadf90bb8eb813c184bf6a7f9432bcbd5"
+    },
+    {
+      "file": "engine/curve-review.js",
+      "sha256": "5e44cd50cbd9dc5c9826528f556cf0d3fc52da78cbf28d0e893191bbea40fdf6"
+    },
+    {
+      "file": "engine/eye-motion.js",
+      "sha256": "d974c1b9978d4515e0c269b5c1ad4dde97f2bad397ec440fb8610279606344de"
+    },
+    {
+      "file": "engine/generator.js",
+      "sha256": "958350e9aa8ef2748b29b15991444aeb92677d9a01f23954186f6dcc7464673c"
+    },
+    {
+      "file": "engine/keypose.js",
+      "sha256": "7554b3b3d6f6abaac40d016ecfaf3be4ee37a687cc9677a7522624d66a4db2b6"
+    },
+    {
+      "file": "engine/math.js",
+      "sha256": "5f80d43a2a7a992e8cf32e7f1b8fe17653ad99a1771f5290b5648ffe713625fe"
+    },
+    {
+      "file": "engine/motion-body.js",
+      "sha256": "007dbd8f2eebd7cd025ad170137e35eef38d3f49e9f78339a12bce75da87065f"
+    },
+    {
+      "file": "engine/motion-output.js",
+      "sha256": "5313ce0f83b73684f2b9764cbf650587db771992f7d0c2d6fa64cafe12e6e1e6"
+    },
+    {
+      "file": "engine/part-native.js",
+      "sha256": "bd16adb978aae72e24a9fd086c663c3e36bfdfaaeabc247ca4245bab470c3bda"
+    },
+    {
+      "file": "assets/config/param_servo_map.yaml",
+      "sha256": "36c1a9cd4d603457bd5e4fb13b440c787c2288b7e0a4d2b1f5a9b89188d30596"
+    },
+    {
+      "file": "assets/config/policy.json",
+      "sha256": "e41f605cd4e601fc1f03c12a5371bc5b1b956574a2062d6b7105f43a2d98c73e"
+    },
+    {
+      "file": "assets/config/standby.json",
+      "sha256": "478dce54eab90c08d27a5430708e91d2e897b12fc8febafb2c3e6788534a5e2f"
+    },
+    {
+      "file": "assets/sources/AKIMBO_REFERENCE_兴奋10_先叉腰后摇头_结束保持叉腰.motion3.json",
+      "sha256": "1f816d657dd1ad48f1e73bccbceb5156f21af0b3cfc29dca7d716f773ea750c3"
+    },
+    {
+      "file": "assets/sources/W_LEFT_叉腰挥摆01_右手靠腰左手挥摆.motion3.json",
+      "sha256": "45bb562f07854fa69bd792c74d96fb9f8a9ba8e86e021fe0d2a81be9dc78bcb8"
+    },
+    {
+      "file": "assets/sources/W_RIGHT_叉腰挥摆02_左手靠腰右手挥摆.motion3.json",
+      "sha256": "ab013cd323f30f66754546335a092e060f56d0fc2e0a0b11ceeaa99ef67c28e6"
+    },
+    {
+      "file": "assets/sources/友好问候.motion3.json",
+      "sha256": "d22a4a1e4e72750d5aab4d1395b5ba7b7702ea08ac1394f644047fef3695ffa4"
+    },
+    {
+      "file": "assets/sources/场景105_开心的摇头晃脑.motion3.json",
+      "sha256": "14e583311cd2727a14f6793118cfd60bd72ee2956b4b5717ae2debab63e7dca5"
+    },
+    {
+      "file": "assets/sources/头部上下升降.motion3.json",
+      "sha256": "17cbac53f80d93483af949c07702e8789231c61b59784f02e5fa35b41505c0ab"
+    },
+    {
+      "file": "assets/sources/左右平转头部动作_10月12日_版本1.motion3.json",
+      "sha256": "4b21cb9b3dda9eb40fa3e607e29a00ebd4b7829d91e5ccd12702d46f0af5ce2f"
+    },
+    {
+      "file": "assets/sources/敬礼.motion3.json",
+      "sha256": "48e1ad26b1683674a42c991efec9ad409fcdcd199cbdac6d863122984c5f4e21"
+    },
+    {
+      "file": "assets/sources/歪头俯仰组合_头部动作4.motion3.json",
+      "sha256": "779eea99c7a1e326468d577c65b080a79d6145e8324fa5b7905037769c68807d"
+    },
+    {
+      "file": "assets/sources/求抱抱.motion3.json",
+      "sha256": "1ee38a3231535ee2a1e64e12b025740309f04fcd71ba34a92fd0d504a271ce8c"
+    },
+    {
+      "file": "assets/sources/点头.motion3.json",
+      "sha256": "c4e7720d27cb9f29191284ec6922c4e93fc751cb6c8ca258d41f07da82d948ac"
+    },
+    {
+      "file": "assets/catalog.json",
+      "sha256": "898d8d147c45c5aa49201bc68186bf6e5fdc05db4299efbf8e28b9f9102dd755"
+    },
+    {
+      "file": "assets/poses.json",
+      "sha256": "d9631ae71616676621a5e21073eac70dbb3bde0f70a6193cf565263ed73d2e03"
+    },
+    {
+      "file": "assets/parts.json",
+      "sha256": "de9d34c2f7202a08671780ca140f4cbc6df7c3761c207e1a90ab88da436d9200"
+    }
+  ]
+}

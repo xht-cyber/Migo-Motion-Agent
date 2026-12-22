@@ -1,0 +1,9 @@
+'use strict';
+const A=require('../backend/artifact-store.cjs'),P=require('../backend/eye-plan.cjs');
+function successful(c){return(c.messages||[]).filter(m=>m.role==='assistant'&&!m.task_cancelled&&!['cancelled','error'].includes(m.status)&&A.pass(m.result?.status)&&(m.parsed?.eye_plan||m.parsed?.spec));}
+function resolve(c,text,baseRunId){const rows=successful(c);let textual=null;const m=text.match(/第([一二三四五六七八九十\d]+)(?:个)?版/);if(m){const n=require('../backend/motion-semantics.cjs').number(m[1]);textual=rows[n-1]?.result.run_id;if(!textual)return{question:'没有找到所指成功版本，请从已有版本中选择。'};}if(textual&&baseRunId&&textual!==baseRunId)return{question:'文字指定版本与按钮选择不同，请明确使用哪一版。'};const selected=c.taskStore?.selected_eye_run,run=baseRunId||textual||selected?.run_id||rows.at(-1)?.result.run_id;if(!rows.some(m=>m.result.run_id===run))return{question:'请先选择或导入一份已成功的身体或身体眼部组合版本。'};return{run_id:run};}
+function select(c,runId,results){if(!successful(c).some(m=>m.result.run_id===runId))throw Object.assign(Error('只能选择本会话已成功的版本'),{code:'EYE_BASE_REQUIRED'});A.inspect(results,runId);require('./task-store.cjs').ensure(c).selected_eye_run={run_id:runId,explicit:true,at:new Date().toISOString()};}
+async function handle(text,c,{results,baseRunId}){const choice=resolve(c,text,baseRunId);if(choice.question)return{decision:'clarify',input:text,message:choice.question,spec:null};const selected=A.inspect(results,choice.run_id),body=selected.bodyItem||selected;
+ const {plan,source}=await require('../backend/eye-provider.cjs').plan(text,selected);require('../backend/eye-compiler.cjs').compile(plan);return{decision:'ready',input:text,eye_base_run_id:choice.run_id,eye_plan:plan,eye_source:source,spec:body.record.spec,message:'眼部方案已检查。'+(source.real_model?'本次眼部语义来自已配置模型。':source.evidence?'本次使用明确的离线模型替身。':'本次使用受限本地眼部规则。')+'身体文件和完整时长保持，曲线由本地计算。当前为逻辑眼部示意。'};
+}
+module.exports={requested:P.requested,successful,resolve,select,handle};

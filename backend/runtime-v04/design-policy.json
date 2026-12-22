@@ -1,0 +1,25 @@
+{
+  "version": "controlled-trajectory-design-1",
+  "source": "Frozen software reference values from runtime-v03 mapping generator; not measured hardware limits",
+  "speed_deg_s": 300,
+  "acceleration_deg_s2": 2209.8,
+  "tolerances": {
+    "position": 1e-7,
+    "velocity": 0.00001,
+    "acceleration": 0.001
+  },
+  "max_stages": 8,
+  "max_tracks_per_stage": 8,
+  "max_points_per_track": 32,
+  "max_total_points": 128,
+  "max_duration_s": 120,
+  "max_segments": 8192,
+  "max_output_bytes": 2097152,
+  "automatic_repairs": 0,
+  "neck_dynamics": "Conservative sum of analytic scalar derivative upper bounds; fails closed when not provable",
+  "scope": "All generated content and newly added connectors, including final return; inherited source interiors retain their existing warnings",
+  "hardware_validated": false,
+  "max_plan_bytes": 4194304,
+  "max_check_bytes": 8388608,
+  "max_bundle_bytes": 16777216
+}

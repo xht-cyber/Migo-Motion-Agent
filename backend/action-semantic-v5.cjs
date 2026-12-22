@@ -1,0 +1,7 @@
+'use strict';
+const L=require('./action-semantic-v4.cjs'),B=require('./action-bridge.cjs');
+const schema=structuredClone(L.schema),source=schema.properties.creative,id=schema.properties.tasks.items.properties.id;
+schema.properties.timing.items.required=['kind','seconds'];schema.properties.timing.items.properties.origin={type:'string',enum:['user_explicit','system_design']};
+schema.properties.design_timing={type:'array',maxItems:12,items:{type:'object',additionalProperties:false,required:['kind','task_id','seconds','origin','source'],properties:{kind:{type:'string',enum:['move_for','start_at']},task_id:id,seconds:{type:'number',minimum:0,maximum:30},origin:{type:'string',enum:['system_design']},source}}};
+schema.properties.design_eye_offsets={type:'array',maxItems:8,items:{type:'object',additionalProperties:false,required:['id','offset_s','origin','source','model_anchor_task'],properties:{id,offset_s:{type:'number',minimum:0,maximum:30},origin:{type:'string',enum:['system_design']},source,model_anchor_task:id}}};
+module.exports={...L,VERSION:'orchestration-semantic-contract-5',LEGACY_VERSION:L.LEGACY_VERSION,PREVIOUS_VERSION:L.VERSION,schema,instructions:L.instructions+'\nContract-5: timing仅用于用户明确秒数；自主创作未锁定时间放design_timing:[{kind:move_for或start_at,task_id,seconds:数值,origin:system_design,source:设计委托原文}]，不需要伪造含数值原话。无内容的question省略。眼部任务只放eyes，不创建head hold占位。同一阶段头部只一个任务；不同头部设计可先后或由本地安全编排。默认回位由runtime_policy提供，不填假原话。每个系统设计也要有合法任务身份及真实设计委托。',derive:(input,c,ctx)=>B.derive(input,c,ctx,L)};

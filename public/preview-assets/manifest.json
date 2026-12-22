@@ -1,0 +1,75 @@
+{
+  "source": "Migo动作工作台 Maya 原模型预览",
+  "sourceScene": "MIgo_Rig_Final_贴图修复.mb",
+  "sourceSHA256": "ebbcdcacae0f7c7f5e621a887b2c43d3a05a38bd3f5eb57df49d24db63bbd6fe",
+  "binarySHA256": "a6617d098afdb23a6f2b364ec444bbbabb61ad94869b032a3fc1c480ebbd30da",
+  "meshes": 48,
+  "joints": 26,
+  "poseMode": "curve",
+  "files": [
+    {
+      "file": "math.js",
+      "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\math.js",
+      "sha256": "5f80d43a2a7a992e8cf32e7f1b8fe17653ad99a1771f5290b5648ffe713625fe"
+    },
+    {
+      "file": "eye-motion.js",
+      "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\eye-motion.js",
+      "sha256": "d974c1b9978d4515e0c269b5c1ad4dde97f2bad397ec440fb8610279606344de"
+    },
+    {
+      "file": "avatar-head.js",
+      "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\avatar-head.js",
+      "sha256": "67180750fc81ee10d647de3dff2e1632a1e6e279e487a530d4a73889f7aa67ea"
+    },
+    {
+      "file": "avatar-real.js",
+      "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\avatar-real.js",
+      "sha256": "8a2a53ff31781166e7b16fca064bfdc782a22095e631acc09805608307188006"
+    },
+    {
+      "file": "avatar-calibration-data.json",
+      "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\avatar-calibration-data.json",
+      "sha256": "05823e9acc8c88834615788960e434cf19d8990f222761b4ff9ecd427d25a6e6"
+    },
+    {
+      "file": "avatar-calibration.js",
+      "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\avatar-calibration.js",
+      "sha256": "409bc8b041178e2595c371f18bd6cf230ad0cab1a3debdf389a8471dee50f75f"
+    },
+    {
+      "file": "avatar.js",
+      "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\avatar.js",
+      "sha256": "94cf1f3753d7461c80e21cc1927077cd2c41ebb3e84651e49fc56f23823c5416"
+    },
+    {
+      "file": "avatar-maya.js",
+      "sha256": "f72def70764c15be58e5fa7a281b3ef8afcf2049df9b9b0643f7f25a3f7df7a7",
+      "upstream": {
+        "source": "C:\\Users\\EDY\\Desktop\\工作文件\\Migo_第一周\\tools\\motion-viewer\\avatar-maya.js",
+        "sha256": "f4cf72cbd7b6455e2254e722b798a9e2f111352cfe9ab6a8ea2af0d62a529595"
+      },
+      "modification": "Shared body kinematics and calibrated Maya eyelid preview. Original mesh assets and mechanical transforms are preserved."
+    },
+    {
+      "file": "model-data.json",
+      "sha256": "6a0467d5a04eadee3fab40236b0e75e4f728e17dbf836df120bdae842b33dea4",
+      "bytes": 50845914
+    },
+    {
+      "file": "body-model-v1.json",
+      "sha256": "744a755667f852c534ade0ca95c4917e0d3ef41a378ec2d53971f911827376a2",
+      "origin": "STEP02-C1 local versioned body prototype"
+    },
+    {
+      "file": "body-kinematics.js",
+      "sha256": "2d3cc629dea51d9bd8ab285aa89b0da4f1c6414102115d58bc8c9c88dbc13b67",
+      "origin": "STEP02-C1 local versioned body prototype"
+    },
+    {
+      "file": "body-overlay.js",
+      "sha256": "f530b1cc7f8f02da5b73ca63265ac0af531f6805ef525f829172857306d8ca9c",
+      "origin": "STEP02-C1 local versioned body prototype"
+    }
+  ]
+}

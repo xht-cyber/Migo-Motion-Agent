@@ -1,0 +1,654 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:migo:generated-spec:0.4.1",
+  "title": "Generated-only controlled trajectories",
+  "$comment": "字段Schema；通道冲突、素材/姿态目录、时长、入口和保持状态由语义校验器检查。完整曲线生成及硬件验收另行执行。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[^<>:\"/\\\\|?*\\u0000-\\u001f]+$"
+    },
+    "intent": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "coordinate_frame": {
+      "const": "robot"
+    },
+    "initial_pose_id": {
+      "type": "string",
+      "pattern": "^P_[A-Z0-9_]{1,40}$",
+      "description": "输出文件第0秒的设计基准，不代表机器人播放前的实测姿态。"
+    },
+    "unassigned_parts": {
+      "const": "hold_previous",
+      "description": "未分配通道沿用前阶段末位置；运动中的末状态须显式接续或收稳。"
+    },
+    "expression_policy": {
+      "const": "mechanical_only"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/definitions/stage"
+      },
+      "description": "按数组顺序执行；阶段内tracks并行，阶段长度取最慢轨道。"
+    },
+    "duration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "derived",
+            "strict",
+            "advisory"
+          ]
+        },
+        "target_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "tolerance_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.001
+        }
+      },
+      "required": [
+        "mode",
+        "target_s",
+        "tolerance_s"
+      ]
+    },
+    "end_pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "configured_standby",
+            "last_stage_end"
+          ]
+        },
+        "transition_s": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "mode",
+        "transition_s"
+      ],
+      "description": "在全部阶段之后统一处理末态，中间不自动回待机。"
+    },
+    "initial_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "values",
+        "at_rest"
+      ],
+      "properties": {
+        "at_rest": {
+          "const": true
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Param23",
+            "Param26",
+            "Param46",
+            "Param50",
+            "ParamAngleX",
+            "ParamAngleY",
+            "ParamAngleZ",
+            "ParamAngleZ2"
+          ],
+          "properties": {
+            "Param23": {
+              "type": "number"
+            },
+            "Param26": {
+              "type": "number"
+            },
+            "Param46": {
+              "type": "number"
+            },
+            "Param50": {
+              "type": "number"
+            },
+            "ParamAngleX": {
+              "type": "number"
+            },
+            "ParamAngleY": {
+              "type": "number"
+            },
+            "ParamAngleZ": {
+              "type": "number"
+            },
+            "ParamAngleZ2": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "stages"
+  ],
+  "definitions": {
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+        },
+        "part": {
+          "enum": [
+            "arms",
+            "right_arm",
+            "left_arm",
+            "head",
+            "head_yaw",
+            "head_pitch",
+            "head_roll",
+            "head_lift"
+          ],
+          "description": "只控制该部位展开后的通道；同阶段不能有重叠的父/子分组。"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "本阶段内进入连接的开始偏移，输出秒数。内容开始=start_s+entry.duration_s。"
+        },
+        "action": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "source"
+                },
+                "source_id": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]{0,31}$",
+                  "description": "仅使用版本固定目录中的素材ID，不接受任意文件路径。"
+                },
+                "source_range": {
+                  "$ref": "#/definitions/range",
+                  "description": "原始素材秒数，在变速前选择；不从该区间猜测动作含义。"
+                },
+                "missing_channels": {
+                  "$ref": "#/definitions/missing",
+                  "description": "默认reject；explicit必须恰好列出所选部位缺失通道，不可覆盖已有输入。"
+                },
+                "amplitude": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 2,
+                  "description": "仅本轨道的幅度系数；不会因为tempo增大而自动缩小。"
+                },
+                "amplitude_reference": {
+                  "enum": [
+                    "mapping_neutral",
+                    "configured_standby",
+                    "source_start"
+                  ]
+                },
+                "tempo": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 3,
+                  "description": "大于1更快；素材时间按1/tempo缩短，不缩放显式连接和保持时长。"
+                },
+                "repeat": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4,
+                  "description": "素材组数，不等于峰数或单次摆动次数。"
+                },
+                "repeat_mode": {
+                  "enum": [
+                    "full_motion",
+                    "continuous"
+                  ],
+                  "description": "full_motion保留整段；continuous进入/退出各一次并重复已声明主体。"
+                },
+                "repeat_join_s": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 3
+                },
+                "repeat_section": {
+                  "$ref": "#/definitions/repeatSection",
+                  "description": "原素材内部主体及接缝窗口；窗口替换原时间，不额外加间隔。"
+                },
+                "locks": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "amplitude": {
+                      "type": "boolean"
+                    },
+                    "source_timing": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "amplitude",
+                    "source_timing"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "source_id"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "pose"
+                },
+                "pose_id": {
+                  "type": "string",
+                  "pattern": "^P_[A-Z0-9_]{1,40}$"
+                }
+              },
+              "required": [
+                "kind",
+                "pose_id"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "hold_current"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "target",
+                "move_s"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "move_to"
+                },
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "Param23": {
+                      "type": "number"
+                    },
+                    "Param26": {
+                      "type": "number"
+                    },
+                    "Param46": {
+                      "type": "number"
+                    },
+                    "Param50": {
+                      "type": "number"
+                    },
+                    "ParamAngleX": {
+                      "type": "number"
+                    },
+                    "ParamAngleY": {
+                      "type": "number"
+                    },
+                    "ParamAngleZ": {
+                      "type": "number"
+                    },
+                    "ParamAngleZ2": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "move_s": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 120
+                },
+                "hold_s": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 120
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "points"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "waypoints"
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 32,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "target",
+                      "move_s"
+                    ],
+                    "properties": {
+                      "target": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "Param23": {
+                            "type": "number"
+                          },
+                          "Param26": {
+                            "type": "number"
+                          },
+                          "Param46": {
+                            "type": "number"
+                          },
+                          "Param50": {
+                            "type": "number"
+                          },
+                          "ParamAngleX": {
+                            "type": "number"
+                          },
+                          "ParamAngleY": {
+                            "type": "number"
+                          },
+                          "ParamAngleZ": {
+                            "type": "number"
+                          },
+                          "ParamAngleZ2": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "move_s": {
+                        "type": "number",
+                        "minimum": 0.05,
+                        "maximum": 120
+                      },
+                      "hold_s": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 120
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "description": "source运动、pose已登记姿态、hold_current传入姿态保持三选一。"
+        },
+        "entry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "duration_s": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "duration_s"
+          ],
+          "description": "显式q/v/a进入连接，默认0秒；0秒要求传入状态已匹配，不自动添加准备时间。"
+        },
+        "hold": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "const": "stage_end"
+                },
+                "settle_s": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "minimum_s": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 120
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "const": "none"
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            }
+          ],
+          "description": "独立的末态收稳/保持规则；先完成的轨道不会自行回待机。"
+        }
+      },
+      "required": [
+        "id",
+        "part",
+        "action"
+      ]
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tracks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/definitions/track"
+          }
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "tail_hold_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "id",
+        "tracks"
+      ]
+    },
+    "range": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "full"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "explicit"
+            },
+            "start_s": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "end_s": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 120
+            }
+          },
+          "required": [
+            "mode",
+            "start_s",
+            "end_s"
+          ]
+        }
+      ]
+    },
+    "missing": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "reject"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "explicit"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "Param23": {
+                  "type": "number"
+                },
+                "Param26": {
+                  "type": "number"
+                },
+                "Param46": {
+                  "type": "number"
+                },
+                "Param50": {
+                  "type": "number"
+                },
+                "ParamAngleX": {
+                  "type": "number"
+                },
+                "ParamAngleY": {
+                  "type": "number"
+                },
+                "ParamAngleZ": {
+                  "type": "number"
+                },
+                "ParamAngleZ2": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "values"
+          ]
+        }
+      ]
+    },
+    "repeatSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "end_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "seam_window_s": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "start_s",
+        "end_s",
+        "seam_window_s"
+      ]
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "name": "compose_sequence",
+  "description": "按MotionSpec 0.2顺序执行1～8个阶段；逐段独立调幅、变速、重复，连接前段末态与后段首态，最终回统一待机。仅调用本地生成与检查；不播放机器人。",
+  "parameters": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "按顺序拼接 MotionSpec 0.2 阶段，最终统一回待机",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "0.2.0"
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "pattern": "^[^<>:\"/\\\\|?*\\u0000-\\u001f]+$"
+      },
+      "intent": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "coordinate_frame": {
+        "const": "robot"
+      },
+      "stages": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[^<>:\"/\\\\|?*\\u0000-\\u001f]+$"
+            },
+            "source_id": {
+              "type": "string",
+              "pattern": "^M[0-9]{2}$"
+            },
+            "source_range": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "full",
+                    "explicit"
+                  ]
+                },
+                "start_s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 120
+                },
+                "end_s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0,
+                  "maximum": 120
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            "missing_channels": {
+              "const": "source_defaults"
+            },
+            "amplitude_reference": {
+              "enum": [
+                "mapping_neutral",
+                "configured_standby",
+                "source_start"
+              ]
+            },
+            "amplitude": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "right_arm": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 2
+                },
+                "left_arm": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 2
+                },
+                "head_yaw": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 2
+                },
+                "head_pitch": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 2
+                },
+                "head_roll": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 2
+                },
+                "head_lift": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 2
+                }
+              },
+              "required": []
+            },
+            "tempo": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 3
+            },
+            "repeat": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "repeat_mode": {
+              "enum": [
+                "full_motion",
+                "continuous"
+              ]
+            },
+            "repeat_join_s": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 3
+            },
+            "repeat_section": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start_s",
+                "end_s",
+                "seam_window_s"
+              ],
+              "properties": {
+                "start_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 120
+                },
+                "end_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 120
+                },
+                "seam_window_s": {
+                  "type": "number",
+                  "minimum": 0.02,
+                  "maximum": 1
+                }
+              }
+            },
+            "locks": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "amplitude_parts": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "right_arm",
+                      "left_arm",
+                      "head_yaw",
+                      "head_pitch",
+                      "head_roll",
+                      "head_lift"
+                    ]
+                  },
+                  "maxItems": 6
+                },
+                "source_timing": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "amplitude_parts",
+                "source_timing"
+              ]
+            },
+            "transition": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "const": "auto_c2"
+                },
+                "duration_s": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 3
+                }
+              },
+              "required": [
+                "mode",
+                "duration_s"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "source_id"
+          ]
+        }
+      },
+      "transition": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "const": "auto_c2"
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "mode",
+          "duration_s"
+        ]
+      },
+      "duration": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "derived",
+              "strict",
+              "advisory"
+            ]
+          },
+          "target_s": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 120
+          },
+          "tolerance_s": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "mode",
+          "target_s",
+          "tolerance_s"
+        ]
+      },
+      "end_pose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "const": "configured_standby"
+          },
+          "transition_s": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "mode",
+          "transition_s"
+        ]
+      }
+    },
+    "required": [
+      "schema_version",
+      "id",
+      "name",
+      "intent",
+      "stages"
+    ]
+  }
+}

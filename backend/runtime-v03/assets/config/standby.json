@@ -1,0 +1,14 @@
+{
+  "id": "migo-standby-env70-v1",
+  "basis": "Env70-被表达爱意原文件第0秒：双上臂-1、下臂0、头部居中、升降0.5；不同于映射neutral。",
+  "values": {
+    "Param23": -1,
+    "Param26": 0,
+    "Param46": -1,
+    "Param50": 0,
+    "ParamAngleX": 0,
+    "ParamAngleY": 0,
+    "ParamAngleZ": 0,
+    "ParamAngleZ2": 0.5
+  }
+}

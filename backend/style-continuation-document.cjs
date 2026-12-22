@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('fs'),path=require('path'),Q=require('./style-acceptance.cjs'),B=require('./evaluation-baseline.cjs');
+function document(newBatch,ledgerFile,{fixture=false}={}){const root=path.resolve(__dirname,'..'),old=path.join(root,'reports/agent_step04d/final-product-20261113'),source=path.join(root,'reports/agent_step04d-save/AUTHORIZATION.txt'),failedJob=path.join(old,'product-data/jobs/932ad480-1fb0-47f0-b9ef-5d77a33c63b1.json'),baselineFile=path.join(root,'reports/agent_step04d/BASELINE.json'),f=Q.read(path.join(old,'frozen.json'));
+ const names=['results.json','frozen.json','execution.json','run-start.json','canonical-before.json','canonical-after.json','failure.json'],files=[...names.map(n=>path.join(old,n)),failedJob,baselineFile,f.authorization_file,...f.gates.map(g=>g.file),path.join(root,'reports/agent_step04d/start/source/evaluation-policy.json')];
+ return{schema:'style-zero-call-continuation-1',scope:Q.SCOPE,old_baseline:require('./style-continuation.cjs').OLD,new_baseline:B.snapshot().sha256,old_batch:old,new_batch:path.resolve(newBatch),old_baseline_file:baselineFile,failed_job_file:failedJob,old_evidence:[...new Set(files)].map(file=>({file,sha256:Q.sha(file)})),start_attempts:118,global_limit:133,maximum_requests:6,per_round_max:2,stop_attempts:124,approved_by:'user',approved_at:new Date().toISOString(),source_file:source,source_sha256:Q.sha(source),source_quote:fs.readFileSync(source,'utf8'),expected_ledger_sha256:Q.sha(ledgerFile),...(fixture?{fixture:true}:{})};
+}
+module.exports={document};

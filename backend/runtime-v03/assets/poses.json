@@ -1,0 +1,89 @@
+{
+  "schema": "migo-extracted-poses/v1",
+  "coordinate_frame": "robot",
+  "note": "左右以机器人自身为准；叉腰参数分别提取，未使用镜像推断。只提取手臂，不引入该文件的头部姿态。",
+  "confirmation": {
+    "numeric_extraction": "原验收案例的逐通道复核记录：reference/原验收案例素材复核.json；数值保持原样",
+    "semantic_basis": "此前用户明确要求保留原叉腰，此参考文件配方记录sourceWaist保持原参数",
+    "hardware_revalidated": false,
+    "preview_scope": "现有Maya模型映射的静态预览，不能证明实机接触、碰撞或负载"
+  },
+  "poses": [
+    {
+      "id": "P_STANDBY",
+      "name": "统一待机",
+      "values": {
+        "Param23": -1,
+        "Param26": 0,
+        "Param46": -1,
+        "Param50": 0,
+        "ParamAngleX": 0,
+        "ParamAngleY": 0,
+        "ParamAngleZ": 0,
+        "ParamAngleZ2": 0.5
+      },
+      "basis": "Env70-被表达爱意原文件第0秒：双上臂-1、下臂0、头部居中、升降0.5；不同于映射neutral。"
+    },
+    {
+      "id": "P_LEFT_AKIMBO",
+      "name": "左手叉腰",
+      "source_id": "AKIMBO_REFERENCE",
+      "sample_time_s": 2,
+      "constant_source_interval_s": [
+        1.2,
+        9.653
+      ],
+      "values": {
+        "Param46": -0.5,
+        "Param50": -1.7
+      },
+      "mapped_arm_servo_deg": {
+        "Param46": 112.5,
+        "Param50": 166.5
+      },
+      "mapping": "angle_deg = 90 - 45 * input；这是舵机目标，不是空间绝对角度"
+    },
+    {
+      "id": "P_RIGHT_AKIMBO",
+      "name": "右手叉腰",
+      "source_id": "AKIMBO_REFERENCE",
+      "sample_time_s": 2,
+      "constant_source_interval_s": [
+        1.2,
+        9.653
+      ],
+      "values": {
+        "Param23": -0.463,
+        "Param26": -1.736
+      },
+      "mapped_arm_servo_deg": {
+        "Param23": 110.83500000000001,
+        "Param26": 168.12
+      },
+      "mapping": "angle_deg = 90 - 45 * input；这是舵机目标，不是空间绝对角度"
+    },
+    {
+      "id": "P_BOTH_AKIMBO",
+      "name": "双手叉腰",
+      "source_id": "AKIMBO_REFERENCE",
+      "sample_time_s": 2,
+      "constant_source_interval_s": [
+        1.2,
+        9.653
+      ],
+      "values": {
+        "Param23": -0.463,
+        "Param26": -1.736,
+        "Param46": -0.5,
+        "Param50": -1.7
+      },
+      "mapped_arm_servo_deg": {
+        "Param23": 110.83500000000001,
+        "Param26": 168.12,
+        "Param46": 112.5,
+        "Param50": 166.5
+      },
+      "mapping": "angle_deg = 90 - 45 * input；这是舵机目标，不是空间绝对角度"
+    }
+  ]
+}

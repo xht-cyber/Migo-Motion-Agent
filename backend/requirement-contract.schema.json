@@ -1,0 +1,279 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "STEP01 shared requirement contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "original_input",
+    "intent",
+    "goals",
+    "styles",
+    "constraints",
+    "autonomy",
+    "initial_pose_id",
+    "task_id",
+    "plan_version_id",
+    "contract_id"
+  ],
+  "properties": {
+    "body_group_semantics": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "seed_plan",
+            "amendments",
+            "source"
+          ],
+          "properties": {
+            "schema": {
+              "const": "body-group-contract-1"
+            },
+            "hard_constraint_requirements": {
+              "type": "object"
+            },
+            "language_requirements": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema",
+                "policy",
+                "requirements",
+                "precedence"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "body-group-language-ledger-2"
+                },
+                "policy": {
+                  "const": "swap-overlay-2"
+                },
+                "requirements": {
+                  "type": "object"
+                },
+                "precedence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "seed_plan": {
+              "type": "object"
+            },
+            "amendments": {
+              "type": "array"
+            },
+            "source": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "seed_plan",
+            "amendments",
+            "source",
+            "style_configuration"
+          ],
+          "properties": {
+            "schema": {
+              "const": "body-group-contract-2"
+            },
+            "hard_constraint_requirements": {
+              "type": "object"
+            },
+            "language_requirements": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema",
+                "policy",
+                "requirements",
+                "precedence"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "body-group-language-ledger-2"
+                },
+                "policy": {
+                  "const": "swap-overlay-2"
+                },
+                "requirements": {
+                  "type": "object"
+                },
+                "precedence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "seed_plan": {
+              "type": "object"
+            },
+            "amendments": {
+              "type": "array"
+            },
+            "source": {
+              "type": "object"
+            },
+            "style_configuration": {
+              "type": "object",
+              "required": [
+                "schema",
+                "policy_version",
+                "stages",
+                "tasks",
+                "adjustments",
+                "blend"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "schema": {
+                  "const": "body-style-configuration-1"
+                },
+                "policy_version": {
+                  "const": "style-design-policy-1"
+                },
+                "stages": {
+                  "type": "object"
+                },
+                "tasks": {
+                  "type": "object"
+                },
+                "adjustments": {
+                  "type": "array"
+                },
+                "blend": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "schema_version": {
+      "const": "requirement-contract-1"
+    },
+    "original_input": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "intent": {
+      "enum": [
+        "new",
+        "explain",
+        "revise",
+        "rewrite",
+        "cancel",
+        "chat",
+        "future"
+      ]
+    },
+    "goals": {
+      "type": "array"
+    },
+    "styles": {
+      "type": "array"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "allowed_parts",
+              "fixed_parts",
+              "forbidden_motion",
+              "unresolved_prohibition",
+              "total_duration",
+              "numeric",
+              "timing",
+              "end_transition",
+              "required_motion",
+              "gesture_count",
+              "unsupported_body",
+              "trajectory_waypoint",
+              "generated_content",
+              "motion_event",
+              "sync_return"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "kind",
+              "quote",
+              "start"
+            ],
+            "properties": {
+              "kind": {
+                "const": "user_explicit"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "required": [
+        "delegated",
+        "unlocked",
+        "rule"
+      ]
+    },
+    "initial_pose_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plan_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contract_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "initial_state": {
+      "type": "object"
+    }
+  },
+  "$comment": "Runtime requirement-contract.verify validates integrity and literal source spans; audit validates semantics and serialized artifacts. System designs have separate choices, compiler repairs have PlanVersion differences. This is not MotionSpec 0.4 or a replacement engine.; 0.4 absolute target/time requirements extend the ledger without replacing legacy semantics."
+}

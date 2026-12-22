@@ -1,0 +1,84 @@
+{
+  "name": "migo-motion-agent-desktop",
+  "productName": "Migo-动作agent",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Migo-动作agent",
+  "author": "Migo",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "prepare:app": "node prepare.cjs",
+    "test": "node tests/run.cjs",
+    "test:ui": "node tests/ui.cjs",
+    "test:delete": "node tests/delete.cjs",
+    "test:context": "node tests/context.cjs",
+    "test:assistant": "node tests/assistant.cjs",
+    "test:modes": "node tests/modes.cjs",
+    "test:identity": "node tests/identity.cjs",
+    "test:rename": "node tests/rename.cjs",
+    "test:parts": "node tests/parts.cjs",
+    "test:repair": "node tests/repair.cjs",
+    "test:revision": "node tests/revision.cjs",
+    "test:preview": "node tests/preview.cjs",
+    "test:handoff": "node tests/dialogue-handoff.cjs",
+    "test:dialogue": "node tests/contextual-dialogue.cjs",
+    "test:memory": "node tests/memory-capability.cjs",
+    "test:evidence": "node tests/instruction-evidence.cjs",
+    "test:workflow": "node tests/advice-workflow.cjs",
+    "test:instruction-contract": "node tests/instruction-contract.cjs",
+    "test:normalize-followup": "node tests/normalize-followup.cjs",
+    "test:chat-boundary": "node tests/chat-intent-boundary.cjs",
+    "test:normalize-intent": "node tests/normalize-intent.cjs",
+    "test:maturity": "node tests/maturity.cjs",
+    "test:maturity-ui": "node tests/maturity-ui.cjs",
+    "test:maturity-round2": "node tests/maturity-round2.cjs",
+    "test:maturity-round2-ui": "node tests/maturity-round2-ui.cjs",
+    "test:p0": "node tests/p0-run.cjs",
+    "test:p1": "node tests/p0-run.cjs"
+  },
+  "build": {
+    "appId": "com.migo.motionagent",
+    "productName": "Migo-动作agent",
+    "artifactName": "Migo-动作agent.${ext}",
+    "asar": false,
+    "npmRebuild": false,
+    "electronVersion": "44.9.3",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**",
+      "public/**",
+      "backend/**",
+      "package.json",
+      "trial-assets/**",
+      "!backend/settings.local.json",
+      "!**/*.xlsx",
+      "!**/*.log",
+      "!**/.env*",
+      "tools/**",
+      "tests/*CASES.json",
+      "evaluation-policy.json"
+    ],
+    "afterPack": "./desktop/after-pack.cjs",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}

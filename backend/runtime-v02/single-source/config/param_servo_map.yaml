@@ -1,0 +1,197 @@
+# LIVE2D parameter → servo channel mapping (real hardware)
+#
+# Head (neck bus, servo_id 1–4):
+#   ParamAngleX → yaw on servo 4 ([-30, 30]°, 0 = forward)
+#   ParamAngleY/Z → pitch/roll via neck_platform IK → servos 1–3 ([9, 72]°)
+# ParamBodyAngleZ → chassis roll (sim only; real hardware TODO)
+#
+# Arms: 2 DoF per side (upper/lower arm), servo_id 1–4 on arm bus
+# (handle_id 1=right, 2=left).  Live2D [-2,2] (0=horizontal)
+# maps to servo [180,0] via invert=true (0=90 deg).
+#
+# param    : curve Id from motion3.json
+# servo_id : hardware servo index on that bus
+# bus_group: mock | arm | neck | tail | leg | omni_wheel
+# range_in : [min, max] LIVE2D parameter value domain
+# range_out: [min, max] servo angle domain (degrees)
+# neutral  : resting angle (degrees)
+# invert   : mirror the mapping around neutral
+unmapped: ignore
+
+mappings:
+  # ── Neck tilt platform (servos 1–3) ──────────────────────────────
+  - param: "_neck_servo_1"
+    servo_id: 1
+    label: "neck_leg_1"
+    bus_group: "neck"
+    range_in:  [9, 72]
+    range_out: [9, 72]
+    neutral: 9
+    invert: false
+    move_time_ms: 0
+
+  - param: "_neck_servo_2"
+    servo_id: 2
+    label: "neck_leg_2"
+    bus_group: "neck"
+    range_in:  [9, 72]
+    range_out: [9, 72]
+    neutral: 9
+    invert: false
+    move_time_ms: 0
+
+  - param: "_neck_servo_3"
+    servo_id: 3
+    label: "neck_leg_3"
+    bus_group: "neck"
+    range_in:  [9, 72]
+    range_out: [9, 72]
+    neutral: 9
+    invert: false
+    move_time_ms: 0
+
+  # ── Neck yaw pan (servo 4, ParamAngleX) ──────────────────────────
+  - param: "_neck_servo_yaw"
+    servo_id: 4
+    label: "neck_yaw"
+    bus_group: "neck"
+    range_in:  [-30, 30]
+    range_out: [-30, 30]
+    neutral: 0
+    invert: false
+    move_time_ms: 0
+
+  # ── Left Arm (handle_id 2, arm servo 1–2) ────────────────────────
+  - param: "Param50"
+    servo_id: 1
+    label: "L_lower_arm"
+    bus_group: "arm"
+    handle_id: 2
+    range_in:  [-2, 2]
+    range_out: [0, 180]
+    neutral: 90
+    invert: true
+    move_time_ms: 0
+
+  - param: "Param46"
+    servo_id: 2
+    label: "L_upper_arm"
+    bus_group: "arm"
+    handle_id: 2
+    range_in:  [-2, 2]
+    range_out: [0, 180]
+    neutral: 90
+    invert: true
+    move_time_ms: 0
+
+  # ── Right Arm (handle_id 1, arm servo 3–4) ───────────────────────
+  - param: "Param26"
+    servo_id: 3
+    label: "R_lower_arm"
+    bus_group: "arm"
+    handle_id: 1
+    range_in:  [-2, 2]
+    range_out: [0, 180]
+    neutral: 90
+    invert: true
+    move_time_ms: 0
+
+  - param: "Param23"
+    servo_id: 4
+    label: "R_upper_arm"
+    bus_group: "arm"
+    handle_id: 1
+    range_in:  [-2, 2]
+    range_out: [0, 180]
+    neutral: 90
+    invert: true
+    move_time_ms: 0
+
+  # ── Tail ─────────────────────────────────────────────────────────
+  - param: "ParamStepDemo"
+    servo_id: 10
+    label: "tail_demo"
+    bus_group: "tail"
+    range_in:  [0, 1]
+    range_out: [0, 180]
+    neutral: 90
+    invert: false
+    move_time_ms: 0
+
+  # Leg servo discrete function action (CAN 0x20 via /chassis/control/function):
+  #   ParamBodyAngleZ2 = -10 -> function=4 action1=7 action2=0 (retract)
+  #   ParamBodyAngleZ2 =   0 -> function=4 action1=8 action2=0 (descend)
+  #   ParamBodyAngleZ2 =  10 -> ignore
+  - param: "ParamBodyAngleZ2"
+    servo_id: 1
+    label: "leg_extend_retract"
+    bus_group: "leg"
+    range_in:  [-10, 0]
+    range_out: [7, 8]
+    neutral: 8
+    invert: false
+    move_time_ms: 0
+
+  # Omni wheel servo discrete function action (CAN 0x20 via /chassis/control/function):
+  #   ParamOmniWheelServo = -10 -> function=4 action1=17 action2=0 (retract)
+  #   ParamOmniWheelServo =   0 -> function=4 action1=18 action2=0 (descend)
+  #   ParamOmniWheelServo =  10 -> ignore
+  - param: "ParamOmniWheelServo"
+    servo_id: 1
+    label: "omni_wheel_servo"
+    bus_group: "omni_wheel"
+    range_in:  [-10, 0]
+    range_out: [17, 18]
+    neutral: 18
+    invert: false
+    move_time_ms: 0
+
+# ── Neck: 3-servo tilt IK + 4th yaw servo ──────────────────────────
+neck_platform:
+  enable: true
+  servo_ids:    [1, 2, 3]
+  azimuth_deg:  [0, 120, 240]
+
+  yaw_servo_id:      4
+  yaw_servo_min_deg: -30
+  yaw_servo_max_deg: 30
+
+  servo_min_deg:     9
+  servo_max_deg:     72
+  servo_neutral_deg: 9
+
+  input_max_yaw:   30
+  input_max_pitch: 30
+  input_max_roll:  30
+  input_min_lift:  0
+  input_max_lift:  1
+
+  yaw_limit_deg:        30
+  pitch_limit_pos_deg:  25
+  pitch_limit_neg_deg:  18
+  roll_limit_deg:       14
+  lift_min_deg:         9
+  lift_max_deg:         72
+  lift_invert:          false
+
+  tilt_gain:    2.52
+  # FineGaze/live-head only. JSON playback keeps the legacy per-leg clamp mapping.
+  live_head_pose_preserving_ik_enable: true
+  move_time_ms: 0
+
+  # 微动优化：亚度累积 deadband + CanbusRosDriver 量化角 unchanged skip
+  head_smoothing_enable: true
+  head_deadband_deg:     0.4
+
+  param_yaw:   "ParamAngleX"
+  param_pitch: "ParamAngleY"
+  param_roll:  "ParamAngleZ"
+  param_lift:  "ParamAngleZ2"
+
+body_roll:
+  enable: true
+  param_id:       "ParamBodyAngleZ"
+  sim_joint:      "body_roll"
+  input_max:      30
+  roll_limit_deg: 30
+  invert:         false

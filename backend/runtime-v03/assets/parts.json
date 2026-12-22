@@ -1,0 +1,48 @@
+{
+  "coordinate_frame": "robot",
+  "groups": {
+    "arms": [
+      "Param23",
+      "Param26",
+      "Param46",
+      "Param50"
+    ],
+    "right_arm": [
+      "Param23",
+      "Param26"
+    ],
+    "left_arm": [
+      "Param46",
+      "Param50"
+    ],
+    "head": [
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamAngleZ",
+      "ParamAngleZ2"
+    ],
+    "head_yaw": [
+      "ParamAngleX"
+    ],
+    "head_pitch": [
+      "ParamAngleY"
+    ],
+    "head_roll": [
+      "ParamAngleZ"
+    ],
+    "head_lift": [
+      "ParamAngleZ2"
+    ]
+  },
+  "channel_labels": {
+    "Param23": "右上臂",
+    "Param26": "右下臂",
+    "Param46": "左上臂",
+    "Param50": "左下臂",
+    "ParamAngleX": "左右转头",
+    "ParamAngleY": "俯仰",
+    "ParamAngleZ": "歪头",
+    "ParamAngleZ2": "升降"
+  },
+  "note": "每阶段按通道独占；arms/head是便捷分组，不能与重叠的子部位同时出现。"
+}

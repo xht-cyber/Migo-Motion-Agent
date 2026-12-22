@@ -1,0 +1,25 @@
+{
+  "name": "migo.compose_parts",
+  "version": "1.0.0",
+  "description": "按MotionSpec 0.3顺序执行阶段，在阶段内按部位并行组合源曲线和姿态保持。全部硬检查及新增连接检查通过后输出动作、实际方案、时间计划和检查记录。",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["spec", "output_dir"],
+    "properties": {
+      "spec": {"$ref": "../MotionSpec.schema.json"},
+      "output_dir": {"type": "string", "minLength": 1}
+    }
+  },
+  "entrypoint": "tools/compose-parts.cjs",
+  "library_function": "execute({spec, output_dir})",
+  "motion_spec_version": "0.3.0",
+  "side_effects": ["在指定本地目录写入动作、实际方案、计划、检查记录与last-run.json"],
+  "network_required": false,
+  "model_required": false,
+  "hardware_playback": false,
+  "automatic_parameter_adjustment": false,
+  "expression_policy": "mechanical_only",
+  "acceptance_examples": ["C01", "C02", "C03", "C04", "C05"],
+  "failure_policy": "拒绝时current_run_produced_motion=false，last-run注明旧文件不是本次结果。"
+}

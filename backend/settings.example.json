@@ -1,0 +1,5 @@
+{
+  "credential_workbook": "请填写百炼导出的配置xlsx绝对路径",
+  "model": "qwen-plus",
+  "port": 8766
+}

@@ -1,0 +1,1113 @@
+{
+  "version": "representatives-20261103-v2",
+  "source_library": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包",
+  "selection_note": "8个均来自用户指定的中文原版库；不混用11.2优化版。覆盖基础头部、单臂、双臂和快速头手协同。",
+  "excluded_examples": [
+    {
+      "file": "场景31_歪头杀（右侧）.motion3.json",
+      "reason": "原版俯仰、歪头、升降组合的未截断颈部目标越出配置范围；本轮采用头部动作4覆盖歪头。"
+    },
+    {
+      "file": "倾听歪头（右侧）.motion3.json",
+      "reason": "仅提供歪头，按当前驱动缺省升降值0计算会发生颈部截断；本轮不作可直接生成的首批样本。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "M01",
+      "file": "sources/点头.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/点头.motion3.json",
+      "sha256": "c4e7720d27cb9f29191284ec6922c4e93fc751cb6c8ca258d41f07da82d948ac",
+      "category": "头部俯仰",
+      "selection_reason": "基础点头，练习头部调幅；原文件还用升降配合，不能单独删除升降。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 2.6,
+      "fps": 50,
+      "provided_channels": [
+        "ParamAngleY",
+        "ParamAngleZ2"
+      ],
+      "missing_mechanical_channels": [
+        "Param23",
+        "Param26",
+        "Param46",
+        "Param50",
+        "ParamAngleX",
+        "ParamAngleZ"
+      ],
+      "parameters": [
+        {
+          "id": "ParamAngleY",
+          "start": [
+            0,
+            0,
+            -199.99999999999991
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -6,
+          "max": 17,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ2",
+          "start": [
+            0,
+            0,
+            21.999999999999993
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -5.551115123125783e-17,
+          "max": 0.33000000000000007,
+          "moving": true
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位",
+        "连续主体重复"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 3,
+        "source_curve_warning_count": 2
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_repeat": {
+        "start_s": 0.3,
+        "end_s": 1.95,
+        "seam_window_s": 0.06,
+        "id": "continuous-profiles-20261103-v2-M01",
+        "source_sha256": "c4e7720d27cb9f29191284ec6922c4e93fc751cb6c8ca258d41f07da82d948ac",
+        "reviewed_at": "2026-11-03",
+        "body_description": "俯仰点头主体，一组含原标注的3次点头峰；主体升降保持0.33。",
+        "basis": "三峰点头主体和升降工作高度不变；复查发现旧0.12秒单侧窗口会使新连接穿越俯仰映射零点并产生舵机速度跳变，改用两侧各0.06源秒，保持负俯仰分支。进入、退出及总时长不变。"
+      },
+      "continuous_assessment": {
+        "status": "approved_offline",
+        "reason": "三峰点头主体和升降工作高度不变；复查发现旧0.12秒单侧窗口会使新连接穿越俯仰映射零点并产生舵机速度跳变，改用两侧各0.06源秒，保持负俯仰分支。进入、退出及总时长不变。",
+        "body_description": "俯仰点头主体，一组含原标注的3次点头峰；主体升降保持0.33。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "c4e7720d27cb9f29191284ec6922c4e93fc751cb6c8ca258d41f07da82d948ac",
+        "hardware_validated": false
+      }
+    },
+    {
+      "id": "M02",
+      "file": "sources/左右平转头部动作_10月12日_版本1.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/左右平转头部动作_10月12日_版本1.motion3.json",
+      "sha256": "4b21cb9b3dda9eb40fa3e607e29a00ebd4b7829d91e5ccd12702d46f0af5ce2f",
+      "category": "左右转头",
+      "selection_reason": "完整左右转头，考察接近输入边界时的变速和拒绝越限。含少量俯仰及手臂配合，并非纯转头。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 3.633,
+      "fps": 30,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2",
+        "ParamBodyAngleZ",
+        "Param4",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "ParamEyeBallX",
+        "ParamEyeBallY",
+        "ParamEyeBallX3",
+        "Param6",
+        "Param40",
+        "Param53"
+      ],
+      "missing_mechanical_channels": [],
+      "parameters": [
+        {
+          "id": "Param46",
+          "start": [
+            -1,
+            0,
+            0
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1,
+          "max": -1,
+          "moving": false
+        },
+        {
+          "id": "Param50",
+          "start": [
+            0,
+            0,
+            -1.1973036721303623
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -0.6000000000000001,
+          "max": 1.1102230246251565e-16,
+          "moving": true
+        },
+        {
+          "id": "Param23",
+          "start": [
+            -1,
+            0,
+            0
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1,
+          "max": -1,
+          "moving": false
+        },
+        {
+          "id": "Param26",
+          "start": [
+            0,
+            0,
+            -1.1973036721303623
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -0.6000000000000001,
+          "max": 1.1102230246251565e-16,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleX",
+          "start": [
+            0,
+            0,
+            369.37371399176965
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -30.000000000000007,
+          "max": 30,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleY",
+          "start": [
+            0,
+            0,
+            -266.6666666666666
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -4,
+          "max": 3.66,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ",
+          "start": [
+            0,
+            0,
+            220.51087825611245
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 2.62,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ2",
+          "start": [
+            0.5,
+            0,
+            0
+          ],
+          "end": [
+            0.5,
+            0,
+            0
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "moving": false
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位",
+        "连续主体重复"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 4,
+        "source_curve_warning_count": 5
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_assessment": {
+        "status": "approved_offline",
+        "reason": "左右转头的正负主峰可完整保留，接缝沿连续转向穿过中间角度；两路小臂及附带俯仰、歪头共用剪接时间。",
+        "body_description": "包含正负转头主峰和原有头手配合的整段扫动；自然经过中间角度不等于插入待机。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "4b21cb9b3dda9eb40fa3e607e29a00ebd4b7829d91e5ccd12702d46f0af5ce2f",
+        "hardware_validated": false
+      },
+      "continuous_repeat": {
+        "start_s": 0.15,
+        "end_s": 3.1,
+        "seam_window_s": 0.2,
+        "id": "continuous-profiles-20261103-v2-M02",
+        "source_sha256": "4b21cb9b3dda9eb40fa3e607e29a00ebd4b7829d91e5ccd12702d46f0af5ce2f",
+        "reviewed_at": "2026-11-03",
+        "body_description": "包含正负转头主峰和原有头手配合的整段扫动；自然经过中间角度不等于插入待机。",
+        "basis": "左右转头的正负主峰可完整保留，接缝沿连续转向穿过中间角度；两路小臂及附带俯仰、歪头共用剪接时间。"
+      }
+    },
+    {
+      "id": "M03",
+      "file": "sources/歪头俯仰组合_头部动作4.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/歪头俯仰组合_头部动作4.motion3.json",
+      "sha256": "779eea99c7a1e326468d577c65b080a79d6145e8324fa5b7905037769c68807d",
+      "category": "歪头与俯仰配合",
+      "selection_reason": "明确的歪头和俯仰联动，适合验证颈部耦合约束及非静止终点的收尾。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 2.133,
+      "fps": 30,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2",
+        "ParamBodyAngleZ",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "ParamEyeBallX",
+        "ParamEyeBallX3",
+        "Param6",
+        "Param12",
+        "Param",
+        "Param2",
+        "Param3",
+        "ParamEyeBallX2",
+        "ParamEyeBallY2"
+      ],
+      "missing_mechanical_channels": [],
+      "parameters": [
+        {
+          "id": "Param46",
+          "start": [
+            -1,
+            0,
+            0
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1,
+          "max": -1,
+          "moving": false
+        },
+        {
+          "id": "Param50",
+          "start": [
+            0,
+            0,
+            -0.05143208689648896
+          ],
+          "end": [
+            -0.095,
+            -0.07876230661040788,
+            -0.022419114801033656
+          ],
+          "min": -0.095,
+          "max": 0,
+          "moving": true
+        },
+        {
+          "id": "Param23",
+          "start": [
+            -1,
+            0,
+            0
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1,
+          "max": -1,
+          "moving": false
+        },
+        {
+          "id": "Param26",
+          "start": [
+            0,
+            0,
+            -0.05143208689648896
+          ],
+          "end": [
+            -0.095,
+            -0.07876230661040788,
+            -0.022419114801033656
+          ],
+          "min": -0.095,
+          "max": 0,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleX",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 0,
+          "moving": false
+        },
+        {
+          "id": "ParamAngleY",
+          "start": [
+            0,
+            0,
+            225.0514403292182
+          ],
+          "end": [
+            -0.312,
+            -3.121212121212129,
+            0.6121824303642521
+          ],
+          "min": -0.312,
+          "max": 7,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ",
+          "start": [
+            0,
+            0,
+            1521.0459183673468
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -0.00007251701994093196,
+          "max": 9.4,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ2",
+          "start": [
+            0.5,
+            0,
+            0
+          ],
+          "end": [
+            0.5,
+            0,
+            0
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "moving": false
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 3,
+        "source_curve_warning_count": 2
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_assessment": {
+        "status": "not_suitable_as_is",
+        "reason": "主要是单侧歪头与俯仰进入、保持后回正，没有独立的周期摆动主体；仅重复保持段不会形成新的歪头动作。另有小臂缓慢漂移，不宜猜测循环端点。请用完整重复，或另行设计周期歪头。",
+        "body_description": "保留完整文件重复；暂不提供连续主体。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "779eea99c7a1e326468d577c65b080a79d6145e8324fa5b7905037769c68807d",
+        "hardware_validated": false
+      }
+    },
+    {
+      "id": "M04",
+      "file": "sources/头部上下升降.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/头部上下升降.motion3.json",
+      "sha256": "17cbac53f80d93483af949c07702e8789231c61b59784f02e5fa35b41505c0ab",
+      "category": "头部升降",
+      "selection_reason": "只有升降输入，起止值不同，可验证缺失通道补齐与回待机。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 2.967,
+      "fps": 30,
+      "provided_channels": [
+        "ParamAngleZ2"
+      ],
+      "missing_mechanical_channels": [
+        "Param23",
+        "Param26",
+        "Param46",
+        "Param50",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ"
+      ],
+      "parameters": [
+        {
+          "id": "ParamAngleZ2",
+          "start": [
+            0,
+            0,
+            6.012018024030034
+          ],
+          "end": [
+            1,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 1,
+          "moving": true
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位",
+        "连续主体重复"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 0,
+        "source_curve_warning_count": 1
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_assessment": {
+        "status": "approved_offline",
+        "reason": "原曲线包含上升、下降、再上升，可在两次上行的相近相位之间选取周期，保留0与1的原极值。低位是升降运动自身的一部分，不额外插入静止或回待机。",
+        "body_description": "从上行中程到下一次上行中程的一组升降周期；开场和收尾另含部分运动，组数不等于精确升降次数。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "17cbac53f80d93483af949c07702e8789231c61b59784f02e5fa35b41505c0ab",
+        "hardware_validated": false
+      },
+      "continuous_repeat": {
+        "start_s": 0.5,
+        "end_s": 2.4,
+        "seam_window_s": 0.15,
+        "id": "continuous-profiles-20261103-v2-M04",
+        "source_sha256": "17cbac53f80d93483af949c07702e8789231c61b59784f02e5fa35b41505c0ab",
+        "reviewed_at": "2026-11-03",
+        "body_description": "从上行中程到下一次上行中程的一组升降周期；开场和收尾另含部分运动，组数不等于精确升降次数。",
+        "basis": "原曲线包含上升、下降、再上升，可在两次上行的相近相位之间选取周期，保留0与1的原极值。低位是升降运动自身的一部分，不额外插入静止或回待机。"
+      }
+    },
+    {
+      "id": "M05",
+      "file": "sources/敬礼.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/敬礼.motion3.json",
+      "sha256": "48e1ad26b1683674a42c991efec9ad409fcdcd199cbdac6d863122984c5f4e21",
+      "category": "单臂动作",
+      "selection_reason": "右臂为主，保留单侧表达；适合完整动作重复与左右定义检查。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 5.1,
+      "fps": 50,
+      "provided_channels": [
+        "Param23",
+        "Param26"
+      ],
+      "missing_mechanical_channels": [
+        "Param46",
+        "Param50",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2"
+      ],
+      "parameters": [
+        {
+          "id": "Param23",
+          "start": [
+            -1,
+            0,
+            0
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1,
+          "max": 1.4,
+          "moving": true
+        },
+        {
+          "id": "Param26",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 0.85,
+          "moving": true
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 2,
+        "source_curve_warning_count": 2
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_assessment": {
+        "status": "not_suitable_as_is",
+        "reason": "1.0至4.2秒基本为同一敬礼姿势的保持；去掉抬臂和放臂后没有周期运动，连续重复只会延长定格。多次敬礼请用完整重复，或另行设计敬礼摆动。",
+        "body_description": "保留完整敬礼重复；不将定格段冒充连续动作。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "48e1ad26b1683674a42c991efec9ad409fcdcd199cbdac6d863122984c5f4e21",
+        "hardware_validated": false
+      }
+    },
+    {
+      "id": "M06",
+      "file": "sources/求抱抱.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/求抱抱.motion3.json",
+      "sha256": "1ee38a3231535ee2a1e64e12b025740309f04fcd71ba34a92fd0d504a271ce8c",
+      "category": "双臂动作",
+      "selection_reason": "双臂协同、幅度较温和，适合双臂调幅。文件名是行为标签，实际表达需人工复核。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 6.067,
+      "fps": 30,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamEyeBallX",
+        "ParamEyeBallY",
+        "ParamBodyAngleZ",
+        "Param4",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "ParamEyeBallX3",
+        "Param40",
+        "Param53"
+      ],
+      "missing_mechanical_channels": [
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2"
+      ],
+      "parameters": [
+        {
+          "id": "Param46",
+          "start": [
+            -1,
+            0,
+            0
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1.4000000000000004,
+          "max": -0.5679999999999996,
+          "moving": true
+        },
+        {
+          "id": "Param50",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -0.29200000000000026,
+          "max": 0.244,
+          "moving": true
+        },
+        {
+          "id": "Param23",
+          "start": [
+            -1,
+            0,
+            0
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1.4000000000000004,
+          "max": -0.6039999999999996,
+          "moving": true
+        },
+        {
+          "id": "Param26",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -0.112,
+          "max": 0.22400000000000003,
+          "moving": true
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位",
+        "连续主体重复"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 4,
+        "source_curve_warning_count": 4
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_assessment": {
+        "status": "approved_offline",
+        "reason": "双臂已有两轮相近起伏；保留主要伸展与回弹，四路手臂使用共同边界，开场准备和末尾收势不在中间重新播放。",
+        "body_description": "保留原有双臂起伏与求抱抱节奏的主体；一组是标注区间，不等于一次拥抱。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "1ee38a3231535ee2a1e64e12b025740309f04fcd71ba34a92fd0d504a271ce8c",
+        "hardware_validated": false
+      },
+      "continuous_repeat": {
+        "start_s": 0.65,
+        "end_s": 4.75,
+        "seam_window_s": 0.2,
+        "id": "continuous-profiles-20261103-v2-M06",
+        "source_sha256": "1ee38a3231535ee2a1e64e12b025740309f04fcd71ba34a92fd0d504a271ce8c",
+        "reviewed_at": "2026-11-03",
+        "body_description": "保留原有双臂起伏与求抱抱节奏的主体；一组是标注区间，不等于一次拥抱。",
+        "basis": "双臂已有两轮相近起伏；保留主要伸展与回弹，四路手臂使用共同边界，开场准备和末尾收势不在中间重新播放。"
+      }
+    },
+    {
+      "id": "M07",
+      "file": "sources/场景105_开心的摇头晃脑.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/场景105_开心的摇头晃脑.motion3.json",
+      "sha256": "14e583311cd2727a14f6793118cfd60bd72ee2956b4b5717ae2debab63e7dca5",
+      "category": "快速头手配合",
+      "selection_reason": "明显的左右转头、歪头和摆臂，验证快速动作的节奏保留与动态参考提示。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 2.967,
+      "fps": 30,
+      "provided_channels": [
+        "Param46",
+        "Param50",
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleZ",
+        "ParamAngleZ2",
+        "ParamBodyAngleZ",
+        "ParamEyeLOpen",
+        "ParamEyeLSmile",
+        "Param12"
+      ],
+      "missing_mechanical_channels": [
+        "ParamAngleY"
+      ],
+      "parameters": [
+        {
+          "id": "Param46",
+          "start": [
+            0,
+            0,
+            -84.16445734966123
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1,
+          "max": 0.0029916897506925416,
+          "moving": true
+        },
+        {
+          "id": "Param50",
+          "start": [
+            0,
+            0,
+            -50.498674409796735
+          ],
+          "end": [
+            -0.6,
+            0,
+            0
+          ],
+          "min": -0.6000000000000003,
+          "max": 0.30000000000000004,
+          "moving": true
+        },
+        {
+          "id": "Param23",
+          "start": [
+            0,
+            0,
+            -84.16445734966123
+          ],
+          "end": [
+            -1,
+            0,
+            0
+          ],
+          "min": -1,
+          "max": 0.3000000435687133,
+          "moving": true
+        },
+        {
+          "id": "Param26",
+          "start": [
+            0,
+            0,
+            -50.498674409796735
+          ],
+          "end": [
+            -0.6,
+            0,
+            0
+          ],
+          "min": -0.6000000000000008,
+          "max": 0.2000000000000005,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleX",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -30,
+          "max": 30,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ",
+          "start": [
+            0,
+            0,
+            -1599.1246896435634
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -27.72,
+          "max": 30,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ2",
+          "start": [
+            0.5,
+            0,
+            0
+          ],
+          "end": [
+            0.5,
+            0,
+            0
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "moving": false
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位",
+        "连续主体重复"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 8,
+        "source_curve_warning_count": 6
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_assessment": {
+        "status": "approved_offline",
+        "reason": "0.80至2.45秒包含主要左右转头、歪头与手臂摆动；0至0.80秒的准备和2.45秒后的收势仅保留一次。接缝用两侧各0.20源秒进行全通道重建，避免窄窗口导致尖锐动态峰值。",
+        "body_description": "开心摇头晃脑的主要双向摆动与手臂配合；保留主要峰谷，组数按整个标注主体计算。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "14e583311cd2727a14f6793118cfd60bd72ee2956b4b5717ae2debab63e7dca5",
+        "hardware_validated": false
+      },
+      "continuous_repeat": {
+        "start_s": 0.8,
+        "end_s": 2.45,
+        "seam_window_s": 0.2,
+        "id": "continuous-profiles-20261103-v2-M07",
+        "source_sha256": "14e583311cd2727a14f6793118cfd60bd72ee2956b4b5717ae2debab63e7dca5",
+        "reviewed_at": "2026-11-03",
+        "body_description": "开心摇头晃脑的主要双向摆动与手臂配合；保留主要峰谷，组数按整个标注主体计算。",
+        "basis": "0.80至2.45秒包含主要左右转头、歪头与手臂摆动；0至0.80秒的准备和2.45秒后的收势仅保留一次。接缝用两侧各0.20源秒进行全通道重建，避免窄窗口导致尖锐动态峰值。"
+      }
+    },
+    {
+      "id": "M08",
+      "file": "sources/友好问候.motion3.json",
+      "original_path": "C:\\Users\\EDY\\Desktop\\工作文件/真机动作库_全中文命名_20261029/动作包/动作文件/友好问候.motion3.json",
+      "sha256": "d22a4a1e4e72750d5aab4d1395b5ba7b7702ea08ac1394f644047fef3695ffa4",
+      "category": "单臂与头部回应",
+      "selection_reason": "单侧手臂加头部配合，验证多部位参数共同作用和变速。",
+      "selection_status": "2026-11-03按用户授权由助手从110个中文原版动作中选择",
+      "hardware_validation": "本次未真机验证",
+      "duration_s": 4,
+      "fps": 50,
+      "provided_channels": [
+        "Param23",
+        "Param26",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleZ2"
+      ],
+      "missing_mechanical_channels": [
+        "Param46",
+        "Param50"
+      ],
+      "parameters": [
+        {
+          "id": "Param23",
+          "start": [
+            0,
+            0,
+            13.638288069143181
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 1.1,
+          "moving": true
+        },
+        {
+          "id": "Param26",
+          "start": [
+            0,
+            0,
+            3.7195331097663216
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -0.65,
+          "max": 0.65,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleX",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 0,
+          "moving": false
+        },
+        {
+          "id": "ParamAngleY",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -5,
+          "max": 8,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -5,
+          "max": 0,
+          "moving": true
+        },
+        {
+          "id": "ParamAngleZ2",
+          "start": [
+            0,
+            0,
+            6.612503306251238
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "min": -5.551115123125783e-17,
+          "max": 0.30000000000000004,
+          "moving": true
+        }
+      ],
+      "allowed_operations": [
+        "完整文件统一变速",
+        "已提供部位调幅",
+        "完整重复",
+        "追加统一待机回位",
+        "连续主体重复"
+      ],
+      "parameter_ranges_are_requests_not_hardware_limits": true,
+      "raw_check_summary": {
+        "hard_check_pass": true,
+        "software_reference_warning_count": 3,
+        "source_curve_warning_count": 5
+      },
+      "end_pose_basis": "输入原文件本身；缺失通道不假装已经明确提供",
+      "continuous_assessment": {
+        "status": "approved_offline",
+        "reason": "右上臂在工作位置、升降在0.3时已有小臂挥摆与头部回应，可循环该配合段；连接期间不重新放下右臂或降低头部。",
+        "body_description": "右臂保持抬起，小臂挥摆并配合头部回应；一组不是精确挥手次数。",
+        "review_version": "continuous-profiles-20261103-v2",
+        "reviewed_at": "2026-11-03",
+        "source_sha256": "d22a4a1e4e72750d5aab4d1395b5ba7b7702ea08ac1394f644047fef3695ffa4",
+        "hardware_validated": false
+      },
+      "continuous_repeat": {
+        "start_s": 0.62,
+        "end_s": 2.608696,
+        "seam_window_s": 0.24,
+        "id": "continuous-profiles-20261103-v2-M08",
+        "source_sha256": "d22a4a1e4e72750d5aab4d1395b5ba7b7702ea08ac1394f644047fef3695ffa4",
+        "reviewed_at": "2026-11-03",
+        "body_description": "右臂保持抬起，小臂挥摆并配合头部回应；一组不是精确挥手次数。",
+        "basis": "右上臂在工作位置、升降在0.3时已有小臂挥摆与头部回应，可循环该配合段；连接期间不重新放下右臂或降低头部。"
+      }
+    }
+  ],
+  "continuous_review": {
+    "version": "continuous-profiles-20261103-v2",
+    "date": "2026-11-03",
+    "scope": "逐通道曲线审查、局部C2连接与离线检查；未真机验证"
+  }
+}

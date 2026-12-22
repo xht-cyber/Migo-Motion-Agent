@@ -1,0 +1,36 @@
+{
+  "version": "parts-runtime-1.0.0",
+  "files": [
+    {
+      "file": "engine/part-composer.js",
+      "sha256": "a5da8c1eb1c9483c683fde5c8538475d23fbef3ff217237bcc9945612ade2ff9"
+    },
+    {
+      "file": "continuous-repeat.cjs",
+      "sha256": "fc06c24ba64b361fd62c0775937c03f9b2678349ee2826dbf775bd1135c620b5"
+    },
+    {
+      "file": "continuous-repeat-check.cjs",
+      "sha256": "485c1cbcc35d2391872f606b4abb9652fc4d819cfd159232e9bdc3acfcf369bd"
+    }
+  ],
+  "reused_workbench_files": [
+    {
+      "file": "engine/part-composer.js",
+      "original": "Migo_第一周/tools/motion-viewer/part-composer.js"
+    },
+    {
+      "file": "engine/part-native.js",
+      "original": "Migo_第一周/tools/motion-viewer/part-native.js"
+    },
+    {
+      "file": "engine/curve-review.js",
+      "original": "Migo_第一周/tools/motion-viewer/curve-review.js"
+    },
+    {
+      "file": "engine/continuity.js",
+      "original": "Migo_第一周/tools/motion-viewer/continuity.js"
+    }
+  ],
+  "note": "数学、映射、原生连接及原有9个内核文件另由assets/dependencies.json锁定。"
+}

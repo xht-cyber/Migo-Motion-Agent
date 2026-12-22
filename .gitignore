@@ -1,0 +1,17 @@
+/node_modules/
+/release*/
+/reports/
+/Migo动作Agent数据/
+/Migo-数据位置.json
+settings.local.json
+settings.codex.local.json
+/.server.json
+.env*
+*.xlsx
+*.log
+*.zip
+*.motion3.json
+/results/
+/jobs/
+/conversations/
+/.results-pending/
